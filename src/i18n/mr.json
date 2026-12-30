@@ -1,0 +1,146 @@
+{
+ "_native": "मराठी",
+ "ui": {
+  "home": "होम",
+  "path": "मार्ग",
+  "rewards": "बक्षिसे",
+  "you": "तुम्ही",
+  "continue": "पुढे जा",
+  "check": "तपासा",
+  "gotIt": "समजले →",
+  "hint": "संकेत",
+  "settings": "सेटिंग्ज",
+  "language": "भाषा",
+  "dailyGoal": "दैनिक ध्येय",
+  "theme": "थीम",
+  "sound": "आवाज",
+  "haptics": "कंपन",
+  "reducedMotion": "कमी अ‍ॅनिमेशन",
+  "review": "चुका पुन्हा पहा",
+  "claim": "बक्षीस घ्या",
+  "close": "बंद करा",
+  "run": "▶ चालवा",
+  "practice": "सराव मोड",
+  "hearts": "हृदये",
+  "coins": "नाणी",
+  "lessons": "धडे",
+  "complete": "धडा पूर्ण! 🎉",
+  "nice": "छान! 🎉",
+  "notQuite": "थोडे राहिले 💪",
+  "tryAgain": "पुन्हा प्रयत्न करा",
+  "export": "प्रगती निर्यात करा",
+  "import": "प्रगती आयात करा",
+  "certificate": "प्रमाणपत्र",
+  "share": "प्रवास शेअर करा",
+  "name": "दर्शनी नाव",
+  "search": "भाषा शोधा"
+ },
+ "lessons": {
+  "0": {
+   "title": "नमस्कार म्हणा",
+   "topic": "प्रिंट",
+   "steps": [
+    {
+     "say": "println स्क्रीनवर शब्द दाखवतो.",
+     "h": "नमस्कार म्हणा",
+     "p": "println स्क्रीनवर शब्द दाखवतो.",
+     "why": "अवतरणचिन्हांतील शब्द दिसतात."
+    },
+    {
+     "say": "तुमची पाळी 👇",
+     "h": "काय दिसेल?",
+     "why": "अवतरणचिन्हांतील शब्द दिसतात."
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Java अंकुर 🌱",
+  "Java शोधक ⭐",
+  "कोड शोधक 🔥",
+  "लूप मास्टर 💎",
+  "OOP शूरवीर 🏰",
+  "तज्ज्ञ हिरो 🐉",
+  "Java लीजेंड 👑"
+ ],
+ "quests": {
+  "daily": "आज {n} धडे पूर्ण करा",
+  "xp500": "एकूण 500 XP मिळवा",
+  "reach22": "धडा 22 पर्यंत पोहोचा",
+  "reward": "बक्षीस +{coins} 🪙",
+  "claimed": "मिळाले ✓"
+ },
+ "toasts": {
+  "locked": "लॉक आहे 🔒 आधीचा धडा पूर्ण करा",
+  "needCoins": "{n} नाणी हवीत 🪙",
+  "heartsFull": "हृदये पूर्ण आहेत ❤️",
+  "allDone": "सर्व 66 पूर्ण 🏆"
+ },
+ "sections": [
+  {
+   "name": "बेसिक",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "नवशिक्या",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "मध्यम",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "इंटरमीडिएट",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "प्रगत",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "तज्ज्ञ / बॉस",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "उघडले ✓",
+  "items": [
+   {
+    "name": "पहिली पावले",
+    "desc": "Finish 1 lesson"
+   },
+   {
+    "name": "बेसिक बॅज",
+    "desc": "Finish Basic"
+   },
+   {
+    "name": "नवशिक्या बॅज",
+    "desc": "Finish Beginner"
+   },
+   {
+    "name": "मध्यम बॅज",
+    "desc": "Finish Medium"
+   },
+   {
+    "name": "इंटरमीडिएट बॅज",
+    "desc": "Finish Intermediate"
+   },
+   {
+    "name": "प्रगत बॅज",
+    "desc": "Finish Advanced"
+   },
+   {
+    "name": "Java लीजेंड",
+    "desc": "Finish Expert / Boss (all 66)"
+   },
+   {
+    "name": "नाणी श्रीमंत",
+    "desc": "Hold 500 coins"
+   },
+   {
+    "name": "ध्येय पूर्ण",
+    "desc": "Hit daily goal"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "_native": "Tiếng Việt",
+ "ui": {
+  "home": "Trang chủ",
+  "path": "Lộ trình",
+  "rewards": "Phần thưởng",
+  "you": "Bạn",
+  "continue": "Tiếp tục",
+  "check": "Kiểm tra",
+  "gotIt": "Đã hiểu →",
+  "hint": "Gợi ý",
+  "settings": "Cài đặt",
+  "language": "Ngôn ngữ",
+  "dailyGoal": "Mục tiêu ngày",
+  "theme": "Chủ đề",
+  "sound": "Âm thanh",
+  "haptics": "Rung",
+  "reducedMotion": "Giảm chuyển động",
+  "review": "Ôn lỗi sai",
+  "claim": "Nhận thưởng",
+  "close": "Đóng",
+  "run": "▶ Chạy",
+  "practice": "Chế độ luyện tập",
+  "hearts": "tim",
+  "coins": "xu",
+  "lessons": "bài học",
+  "complete": "Hoàn thành bài! 🎉",
+  "nice": "Tốt lắm! 🎉",
+  "notQuite": "Suýt nữa 💪",
+  "tryAgain": "Thử lại",
+  "export": "Xuất tiến độ",
+  "import": "Nhập tiến độ",
+  "certificate": "Chứng chỉ",
+  "share": "Chia sẻ hành trình",
+  "name": "Tên hiển thị",
+  "search": "Tìm ngôn ngữ"
+ },
+ "lessons": {},
+ "ranks": [
+  "Mầm Java 🌱",
+  "Nhà thám hiểm Java ⭐",
+  "Khám phá code 🔥",
+  "Bậc thầy vòng lặp 💎",
+  "Hiệp sĩ OOP 🏰",
+  "Anh hùng chuyên gia 🐉",
+  "Huyền thoại Java 👑"
+ ],
+ "quests": {
+  "daily": "Hoàn thành {n} bài hôm nay",
+  "xp500": "Đạt tổng 500 XP",
+  "reach22": "Đến bài 22",
+  "reward": "Thưởng +{coins} 🪙",
+  "claimed": "Đã nhận ✓"
+ },
+ "toasts": {
+  "locked": "Đã khóa 🔒 Hoàn thành bài trước",
+  "needCoins": "Cần {n} xu 🪙",
+  "heartsFull": "Tim đã đầy ❤️",
+  "allDone": "Xong cả 66 bài 🏆"
+ },
+ "sections": [
+  {
+   "name": "Cơ bản",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "Sơ cấp",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "Trung cấp",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "Trung-cao",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "Nâng cao",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "Chuyên gia / Boss",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "Unlocked ✓",
+  "items": []
+ }
+}

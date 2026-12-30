@@ -1,0 +1,138 @@
+{
+ "_native": "English",
+ "ui": {
+  "home": "Home",
+  "path": "Path",
+  "rewards": "Rewards",
+  "you": "You",
+  "continue": "Continue",
+  "check": "Check",
+  "gotIt": "Got it →",
+  "hint": "Hint",
+  "settings": "Settings",
+  "language": "Language",
+  "dailyGoal": "Daily goal",
+  "theme": "Theme",
+  "sound": "Sound",
+  "haptics": "Haptics",
+  "reducedMotion": "Reduced motion",
+  "review": "Review mistakes",
+  "claim": "Claim reward",
+  "close": "Close",
+  "run": "▶ Run",
+  "practice": "Practice mode",
+  "hearts": "hearts",
+  "coins": "coins",
+  "lessons": "lessons",
+  "complete": "Lesson complete! 🎉",
+  "nice": "Nice! 🎉",
+  "notQuite": "Not quite 💪",
+  "tryAgain": "Try again",
+  "export": "Export progress",
+  "import": "Import progress",
+  "certificate": "Certificate",
+  "share": "Share journey",
+  "name": "Display name",
+  "search": "Search language"
+ },
+ "lessons": {},
+ "ranks": [
+  "Java Seedling 🌱",
+  "Java Adventurer ⭐",
+  "Code Explorer 🔥",
+  "Loop Master 💎",
+  "OOP Knight 🏰",
+  "Expert Hero 🐉",
+  "Java Legend 👑"
+ ],
+ "quests": {
+  "daily": "Finish {n} lessons today",
+  "xp500": "Earn 500 XP total",
+  "reach22": "Reach lesson 22",
+  "reward": "Reward +{coins} 🪙",
+  "claimed": "Claimed ✓"
+ },
+ "badges": {
+  "unlocked": "Unlocked ✓",
+  "items": [
+   {
+    "name": "First Steps",
+    "desc": "Finish 1 lesson"
+   },
+   {
+    "name": "Basic Badge",
+    "desc": "Finish Basic"
+   },
+   {
+    "name": "Beginner Badge",
+    "desc": "Finish Beginner"
+   },
+   {
+    "name": "Medium Badge",
+    "desc": "Finish Medium"
+   },
+   {
+    "name": "Intermediate Badge",
+    "desc": "Finish Intermediate"
+   },
+   {
+    "name": "Advanced Badge",
+    "desc": "Finish Advanced"
+   },
+   {
+    "name": "Java Legend",
+    "desc": "Finish Expert / Boss (all 66)"
+   },
+   {
+    "name": "Coin Rich",
+    "desc": "Hold 500 coins"
+   },
+   {
+    "name": "Goal Getter",
+    "desc": "Hit daily goal"
+   }
+  ]
+ },
+ "toasts": {
+  "locked": "Locked 🔒 Finish earlier lesson",
+  "chestOpened": "Chest already opened 🎁",
+  "chestCoins": "+50 coins 🪙",
+  "heartsFull": "Hearts already full ❤️",
+  "needCoins": "Need {n} coins 🪙",
+  "heartsRefilled": "Hearts refilled ❤️",
+  "practiceComplete": "Practice complete — no hearts lost 🔁",
+  "allDone": "You finished all 66 🏆",
+  "certDownloaded": "Certificate downloaded 🎓",
+  "shareDownloaded": "Share card downloaded 📸",
+  "backupDownloaded": "Progress backup downloaded 💾",
+  "badBackup": "⚠️ That is not a valid JavaQuest backup",
+  "saveFailed": "⚠️ Could not save on this device",
+  "streakFreeze": "🧊 Streak Freeze saved your streak!"
+ },
+ "sections": [
+  {
+   "name": "Basic",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "Beginner",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "Medium",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "Intermediate",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "Advanced",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "Expert / Boss",
+   "desc": "Boss-level Java"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "_native": "Español",
+ "ui": {
+  "home": "Inicio",
+  "path": "Ruta",
+  "rewards": "Recompensas",
+  "you": "Tú",
+  "continue": "Continuar",
+  "check": "Comprobar",
+  "gotIt": "Entendido →",
+  "hint": "Pista",
+  "settings": "Ajustes",
+  "language": "Idioma",
+  "dailyGoal": "Meta diaria",
+  "theme": "Tema",
+  "sound": "Sonido",
+  "haptics": "Vibración",
+  "reducedMotion": "Movimiento reducido",
+  "review": "Repasar errores",
+  "claim": "Reclamar",
+  "close": "Cerrar",
+  "run": "▶ Ejecutar",
+  "practice": "Práctica",
+  "hearts": "corazones",
+  "coins": "monedas",
+  "lessons": "lecciones",
+  "complete": "¡Lección completa! 🎉",
+  "nice": "¡Bien! 🎉",
+  "notQuite": "Casi 💪",
+  "tryAgain": "Inténtalo otra vez",
+  "export": "Exportar progreso",
+  "import": "Importar progreso",
+  "certificate": "Certificado",
+  "share": "Compartir viaje",
+  "name": "Nombre",
+  "search": "Buscar idioma"
+ },
+ "lessons": {
+  "0": {
+   "title": "Di hola",
+   "topic": "Imprimir",
+   "steps": [
+    {
+     "say": "println muestra palabras en pantalla.",
+     "h": "Di hola",
+     "p": "println muestra palabras en pantalla.",
+     "why": "Las palabras entre comillas se muestran."
+    },
+    {
+     "say": "Tu turno 👇",
+     "h": "¿Qué se muestra?",
+     "why": "Las palabras entre comillas se muestran."
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Semilla Java 🌱",
+  "Aventurero Java ⭐",
+  "Explorador de código 🔥",
+  "Maestro de bucles 💎",
+  "Caballero OOP 🏰",
+  "Héroe experto 🐉",
+  "Leyenda Java 👑"
+ ],
+ "quests": {
+  "daily": "Termina {n} lecciones hoy",
+  "xp500": "Gana 500 XP en total",
+  "reach22": "Llega a la lección 22",
+  "reward": "Recompensa +{coins} 🪙",
+  "claimed": "Reclamado ✓"
+ },
+ "toasts": {
+  "locked": "Bloqueado 🔒 Termina la lección anterior",
+  "needCoins": "Necesitas {n} monedas 🪙",
+  "heartsFull": "Corazones llenos ❤️",
+  "allDone": "Terminaste las 66 🏆"
+ },
+ "sections": [
+  {
+   "name": "Básico",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "Principiante",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "Medio",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "Intermedio",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "Avanzado",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "Experto / Jefe",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "Desbloqueado ✓",
+  "items": [
+   {
+    "name": "Primeros pasos",
+    "desc": "Finish 1 lesson"
+   },
+   {
+    "name": "Insignia Básica",
+    "desc": "Finish Basic"
+   },
+   {
+    "name": "Insignia Principiante",
+    "desc": "Finish Beginner"
+   },
+   {
+    "name": "Insignia Media",
+    "desc": "Finish Medium"
+   },
+   {
+    "name": "Insignia Intermedia",
+    "desc": "Finish Intermediate"
+   },
+   {
+    "name": "Insignia Avanzada",
+    "desc": "Finish Advanced"
+   },
+   {
+    "name": "Leyenda Java",
+    "desc": "Finish Expert / Boss (all 66)"
+   },
+   {
+    "name": "Rico en monedas",
+    "desc": "Hold 500 coins"
+   },
+   {
+    "name": "Meta cumplida",
+    "desc": "Hit daily goal"
+   }
+  ]
+ }
+}

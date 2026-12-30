@@ -1,0 +1,148 @@
+{
+ "_native": "Hinglish",
+ "ui": {
+  "home": "Home",
+  "path": "Path",
+  "rewards": "Rewards",
+  "you": "Aap",
+  "continue": "Continue karo",
+  "check": "Check karo",
+  "gotIt": "Samajh gaya →",
+  "hint": "Hint",
+  "settings": "Settings",
+  "language": "Bhasha",
+  "dailyGoal": "Aaj ka goal",
+  "theme": "Theme",
+  "sound": "Sound",
+  "haptics": "Vibration",
+  "reducedMotion": "Kam animation",
+  "review": "Galtiyan revise karo",
+  "claim": "Reward lo",
+  "close": "Band karo",
+  "run": "▶ Chalao",
+  "practice": "Practice mode",
+  "hearts": "dil",
+  "coins": "coins",
+  "lessons": "lessons",
+  "complete": "Lesson complete! 🎉",
+  "nice": "Badhiya! 🎉",
+  "notQuite": "Thoda reh gaya 💪",
+  "tryAgain": "Phir try karo",
+  "export": "Progress export karo",
+  "import": "Progress import karo",
+  "certificate": "Certificate",
+  "share": "Journey share karo",
+  "name": "Display name",
+  "search": "Bhasha dhundho"
+ },
+ "lessons": {
+  "0": {
+   "title": "Hello bolo",
+   "topic": "Print",
+   "steps": [
+    {
+     "say": "println screen par words dikhata hai.",
+     "h": "Hello bolo",
+     "p": "println screen par words dikhata hai.",
+     "why": "Quotes ke andar wale words dikhte hain."
+    },
+    {
+     "say": "Tumhari baari 👇",
+     "h": "Kya dikhega?",
+     "why": "Quotes ke andar wale words dikhte hain."
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Java Ankur 🌱",
+  "Java Khoji ⭐",
+  "Code Explorer 🔥",
+  "Loop Master 💎",
+  "OOP Knight 🏰",
+  "Expert Hero 🐉",
+  "Java Legend 👑"
+ ],
+ "quests": {
+  "daily": "Aaj {n} lessons complete karo",
+  "xp500": "Total 500 XP kamao",
+  "reach22": "Lesson 22 tak pahuncho",
+  "reward": "Reward +{coins} 🪙",
+  "claimed": "Mil gaya ✓"
+ },
+ "toasts": {
+  "locked": "Locked hai 🔒 Pehla lesson complete karo",
+  "needCoins": "{n} coins chahiye 🪙",
+  "heartsFull": "Hearts full hain ❤️",
+  "allDone": "Saare 66 complete 🏆",
+  "chestOpened": "Chest khul chuka 🎁",
+  "practiceComplete": "Practice complete — hearts safe 🔁"
+ },
+ "sections": [
+  {
+   "name": "Basic",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "Beginner",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "Medium",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "Intermediate",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "Advanced",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "Expert / Boss",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "Unlock ho gaya ✓",
+  "items": [
+   {
+    "name": "First Steps",
+    "desc": "Finish 1 lesson"
+   },
+   {
+    "name": "Basic Badge",
+    "desc": "Finish Basic"
+   },
+   {
+    "name": "Beginner Badge",
+    "desc": "Finish Beginner"
+   },
+   {
+    "name": "Medium Badge",
+    "desc": "Finish Medium"
+   },
+   {
+    "name": "Intermediate Badge",
+    "desc": "Finish Intermediate"
+   },
+   {
+    "name": "Advanced Badge",
+    "desc": "Finish Advanced"
+   },
+   {
+    "name": "Java Legend",
+    "desc": "Finish Expert / Boss (all 66)"
+   },
+   {
+    "name": "Coin Rich",
+    "desc": "Hold 500 coins"
+   },
+   {
+    "name": "Goal Getter",
+    "desc": "Hit daily goal"
+   }
+  ]
+ }
+}

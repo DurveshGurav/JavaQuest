@@ -1,0 +1,148 @@
+{
+ "_native": "हिन्दी",
+ "ui": {
+  "home": "होम",
+  "path": "रास्ता",
+  "rewards": "इनाम",
+  "you": "आप",
+  "continue": "जारी रखें",
+  "check": "जाँचें",
+  "gotIt": "समझ गया →",
+  "hint": "संकेत",
+  "settings": "सेटिंग्स",
+  "language": "भाषा",
+  "dailyGoal": "रोज़ का लक्ष्य",
+  "theme": "थीम",
+  "sound": "आवाज़",
+  "haptics": "वाइब्रेशन",
+  "reducedMotion": "कम एनिमेशन",
+  "review": "गलतियाँ दोहराएँ",
+  "claim": "इनाम लें",
+  "close": "बंद करें",
+  "run": "▶ चलाएँ",
+  "practice": "अभ्यास मोड",
+  "hearts": "दिल",
+  "coins": "सिक्के",
+  "lessons": "पाठ",
+  "complete": "पाठ पूरा! 🎉",
+  "nice": "बढ़िया! 🎉",
+  "notQuite": "थोड़ा रह गया 💪",
+  "tryAgain": "फिर कोशिश करें",
+  "export": "प्रगति निर्यात करें",
+  "import": "प्रगति आयात करें",
+  "certificate": "प्रमाणपत्र",
+  "share": "यात्रा साझा करें",
+  "name": "प्रदर्शन नाम",
+  "search": "भाषा खोजें"
+ },
+ "lessons": {
+  "0": {
+   "title": "नमस्ते कहो",
+   "topic": "प्रिंट",
+   "steps": [
+    {
+     "say": "println स्क्रीन पर शब्द दिखाता है।",
+     "h": "नमस्ते कहो",
+     "p": "println स्क्रीन पर शब्द दिखाता है।",
+     "why": "उद्धरण चिह्नों के अंदर के शब्द दिखते हैं।"
+    },
+    {
+     "say": "तुम्हारी बारी 👇",
+     "h": "क्या दिखेगा?",
+     "why": "उद्धरण चिह्नों के अंदर के शब्द दिखते हैं।"
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Java अंकुर 🌱",
+  "Java खोजी ⭐",
+  "कोड खोजकर्ता 🔥",
+  "लूप मास्टर 💎",
+  "OOP शूरवीर 🏰",
+  "विशेषज्ञ हीरो 🐉",
+  "Java लीजेंड 👑"
+ ],
+ "quests": {
+  "daily": "आज {n} पाठ पूरे करो",
+  "xp500": "कुल 500 XP कमाओ",
+  "reach22": "पाठ 22 तक पहुँचो",
+  "reward": "इनाम +{coins} 🪙",
+  "claimed": "मिल गया ✓"
+ },
+ "toasts": {
+  "locked": "लॉक है 🔒 पहले वाला पाठ पूरा करो",
+  "needCoins": "{n} सिक्के चाहिए 🪙",
+  "heartsFull": "दिल पूरे हैं ❤️",
+  "allDone": "सभी 66 पूरे 🏆",
+  "chestOpened": "संदूक खुल चुका 🎁",
+  "practiceComplete": "अभ्यास पूरा — कोई दिल नहीं गया 🔁"
+ },
+ "sections": [
+  {
+   "name": "बेसिक",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "शुरुआती",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "मध्यम",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "इंटरमीडिएट",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "एडवांस्ड",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "एक्सपर्ट / बॉस",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "खुल गया ✓",
+  "items": [
+   {
+    "name": "पहले कदम",
+    "desc": "Finish 1 lesson"
+   },
+   {
+    "name": "बेसिक बैज",
+    "desc": "Finish Basic"
+   },
+   {
+    "name": "शुरुआती बैज",
+    "desc": "Finish Beginner"
+   },
+   {
+    "name": "मध्यम बैज",
+    "desc": "Finish Medium"
+   },
+   {
+    "name": "इंटरमीडिएट बैज",
+    "desc": "Finish Intermediate"
+   },
+   {
+    "name": "एडवांस्ड बैज",
+    "desc": "Finish Advanced"
+   },
+   {
+    "name": "Java लीजेंड",
+    "desc": "Finish Expert / Boss (all 66)"
+   },
+   {
+    "name": "सिक्का अमीर",
+    "desc": "Hold 500 coins"
+   },
+   {
+    "name": "लक्ष्य पूरा",
+    "desc": "Hit daily goal"
+   }
+  ]
+ }
+}

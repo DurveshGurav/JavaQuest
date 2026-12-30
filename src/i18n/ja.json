@@ -1,0 +1,109 @@
+{
+ "_native": "日本語",
+ "ui": {
+  "home": "ホーム",
+  "path": "パス",
+  "rewards": "報酬",
+  "you": "あなた",
+  "continue": "続ける",
+  "check": "チェック",
+  "gotIt": "わかった →",
+  "hint": "ヒント",
+  "settings": "設定",
+  "language": "言語",
+  "dailyGoal": "毎日の目標",
+  "theme": "テーマ",
+  "sound": "サウンド",
+  "haptics": "振動",
+  "reducedMotion": "モーションを減らす",
+  "review": "間違いを復習",
+  "claim": "報酬を受け取る",
+  "close": "閉じる",
+  "run": "▶ 実行",
+  "practice": "練習モード",
+  "hearts": "ハート",
+  "coins": "コイン",
+  "lessons": "レッスン",
+  "complete": "レッスン完了！🎉",
+  "nice": "いいね！🎉",
+  "notQuite": "惜しい 💪",
+  "tryAgain": "もう一度",
+  "export": "進捗をエクスポート",
+  "import": "進捗をインポート",
+  "certificate": "証明書",
+  "share": "旅を共有",
+  "name": "表示名",
+  "search": "言語を検索"
+ },
+ "lessons": {
+  "0": {
+   "title": "こんにちはと言おう",
+   "topic": "表示",
+   "steps": [
+    {
+     "say": "println は画面に言葉を表示します。",
+     "h": "こんにちはと言おう",
+     "p": "println は画面に言葉を表示します。",
+     "why": "引用符の中の言葉が表示されます。"
+    },
+    {
+     "say": "あなたの番 👇",
+     "h": "何が表示される？",
+     "why": "引用符の中の言葉が表示されます。"
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Java の芽 🌱",
+  "Java 冒険者 ⭐",
+  "コード探検家 🔥",
+  "ループマスター 💎",
+  "OOP ナイト 🏰",
+  "エキスパート 🐉",
+  "Java レジェンド 👑"
+ ],
+ "quests": {
+  "daily": "今日 {n} レッスン終えよう",
+  "xp500": "合計 500 XP を稼ごう",
+  "reach22": "レッスン22に到達",
+  "reward": "報酬 +{coins} 🪙",
+  "claimed": "受け取り済み ✓"
+ },
+ "toasts": {
+  "locked": "ロック中 🔒 前のレッスンを終えよう",
+  "needCoins": "{n} コイン必要 🪙",
+  "heartsFull": "ハート満タン ❤️",
+  "allDone": "66 全部クリア 🏆"
+ },
+ "sections": [
+  {
+   "name": "基礎",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "初級",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "中級",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "中上級",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "上級",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "エキスパート / ボス",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "Unlocked ✓",
+  "items": []
+ }
+}

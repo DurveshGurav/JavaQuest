@@ -1,0 +1,109 @@
+{
+ "_native": "বাংলা",
+ "ui": {
+  "home": "হোম",
+  "path": "পথ",
+  "rewards": "পুরস্কার",
+  "you": "আপনি",
+  "continue": "চালিয়ে যান",
+  "check": "যাচাই",
+  "gotIt": "বুঝেছি →",
+  "hint": "ইঙ্গিত",
+  "settings": "সেটিংস",
+  "language": "ভাষা",
+  "dailyGoal": "দৈনিক লক্ষ্য",
+  "theme": "থিম",
+  "sound": "শব্দ",
+  "haptics": "কম্পন",
+  "reducedMotion": "কম অ্যানিমেশন",
+  "review": "ভুল পর্যালোচনা",
+  "claim": "পুরস্কার নিন",
+  "close": "বন্ধ করুন",
+  "run": "▶ চালান",
+  "practice": "অনুশীলন মোড",
+  "hearts": "হৃদয়",
+  "coins": "কয়েন",
+  "lessons": "পাঠ",
+  "complete": "পাঠ সম্পূর্ণ! 🎉",
+  "nice": "দারুণ! 🎉",
+  "notQuite": "প্রায় 💪",
+  "tryAgain": "আবার চেষ্টা করুন",
+  "export": "অগ্রগতি রপ্তানি",
+  "import": "অগ্রগতি আমদানি",
+  "certificate": "সনদ",
+  "share": "যাত্রা শেয়ার করুন",
+  "name": "প্রদর্শন নাম",
+  "search": "ভাষা খুঁজুন"
+ },
+ "lessons": {
+  "0": {
+   "title": "হ্যালো বলো",
+   "topic": "প্রিন্ট",
+   "steps": [
+    {
+     "say": "println স্ক্রিনে শব্দ দেখায়।",
+     "h": "হ্যালো বলো",
+     "p": "println স্ক্রিনে শব্দ দেখায়।",
+     "why": "উদ্ধৃতির ভেতরের শব্দ দেখা যায়।"
+    },
+    {
+     "say": "তোমার পালা 👇",
+     "h": "কী দেখা যাবে?",
+     "why": "উদ্ধৃতির ভেতরের শব্দ দেখা যায়।"
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Java অঙ্কুর 🌱",
+  "Java অভিযাত্রী ⭐",
+  "কোড অনুসন্ধানী 🔥",
+  "লুপ মাস্টার 💎",
+  "OOP নাইট 🏰",
+  "বিশেষজ্ঞ হিরো 🐉",
+  "Java লেজেন্ড 👑"
+ ],
+ "quests": {
+  "daily": "আজ {n}টি পাঠ শেষ করো",
+  "xp500": "মোট 500 XP অর্জন করো",
+  "reach22": "পাঠ 22-এ পৌঁছাও",
+  "reward": "পুরস্কার +{coins} 🪙",
+  "claimed": "নেওয়া হয়েছে ✓"
+ },
+ "toasts": {
+  "locked": "লক করা 🔒 আগের পাঠ শেষ করো",
+  "needCoins": "{n} কয়েন দরকার 🪙",
+  "heartsFull": "হার্ট পূর্ণ ❤️",
+  "allDone": "সব 66 শেষ 🏆"
+ },
+ "sections": [
+  {
+   "name": "বেসিক",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "শিক্ষানবিশ",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "মাঝারি",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "মধ্যবর্তী",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "উন্নত",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "বিশেষজ্ঞ / বস",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "Unlocked ✓",
+  "items": []
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "name": "JavaQuest \u2014 Learn Java by Playing",
+ "short_name": "JavaQuest",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "background_color": "#fff8ec",
+ "theme_color": "#f97316",
+ "scope": "./",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "_native": "Français",
+ "ui": {
+  "home": "Accueil",
+  "path": "Parcours",
+  "rewards": "Récompenses",
+  "you": "Toi",
+  "continue": "Continuer",
+  "check": "Vérifier",
+  "gotIt": "Compris →",
+  "hint": "Indice",
+  "settings": "Réglages",
+  "language": "Langue",
+  "dailyGoal": "Objectif du jour",
+  "theme": "Thème",
+  "sound": "Son",
+  "haptics": "Vibrations",
+  "reducedMotion": "Mouvement réduit",
+  "review": "Revoir les erreurs",
+  "claim": "Réclamer",
+  "close": "Fermer",
+  "run": "▶ Lancer",
+  "practice": "Mode pratique",
+  "hearts": "cœurs",
+  "coins": "pièces",
+  "lessons": "leçons",
+  "complete": "Leçon terminée ! 🎉",
+  "nice": "Bravo ! 🎉",
+  "notQuite": "Pas tout à fait 💪",
+  "tryAgain": "Réessaie",
+  "export": "Exporter la progression",
+  "import": "Importer la progression",
+  "certificate": "Certificat",
+  "share": "Partager le parcours",
+  "name": "Nom affiché",
+  "search": "Rechercher une langue"
+ },
+ "lessons": {
+  "0": {
+   "title": "Dis bonjour",
+   "topic": "Afficher",
+   "steps": [
+    {
+     "say": "println affiche des mots à l'écran.",
+     "h": "Dis bonjour",
+     "p": "println affiche des mots à l'écran.",
+     "why": "Les mots entre guillemets s'affichent."
+    },
+    {
+     "say": "À toi 👇",
+     "h": "Qu'est-ce qui s'affiche ?",
+     "why": "Les mots entre guillemets s'affichent."
+    }
+   ]
+  }
+ },
+ "ranks": [
+  "Graine Java 🌱",
+  "Aventurier Java ⭐",
+  "Explorateur de code 🔥",
+  "Maître des boucles 💎",
+  "Chevalier POO 🏰",
+  "Héros expert 🐉",
+  "Légende Java 👑"
+ ],
+ "quests": {
+  "daily": "Termine {n} leçons aujourd'hui",
+  "xp500": "Gagne 500 XP au total",
+  "reach22": "Atteins la leçon 22",
+  "reward": "Récompense +{coins} 🪙",
+  "claimed": "Réclamé ✓"
+ },
+ "toasts": {
+  "locked": "Verrouillé 🔒 Termine la leçon précédente",
+  "needCoins": "Il faut {n} pièces 🪙",
+  "heartsFull": "Cœurs pleins ❤️",
+  "allDone": "Tu as fini les 66 🏆"
+ },
+ "sections": [
+  {
+   "name": "Base",
+   "desc": "First words in Java"
+  },
+  {
+   "name": "Débutant",
+   "desc": "Boxes, numbers and choices"
+  },
+  {
+   "name": "Moyen",
+   "desc": "Loops and decisions"
+  },
+  {
+   "name": "Intermédiaire",
+   "desc": "Arrays, lists and methods"
+  },
+  {
+   "name": "Avancé",
+   "desc": "OOP kingdom"
+  },
+  {
+   "name": "Expert / Boss",
+   "desc": "Boss-level Java"
+  }
+ ],
+ "badges": {
+  "unlocked": "Débloqué ✓",
+  "items": [
+   {
+    "name": "Premiers pas",
+    "desc": "Finish 1 lesson"
+   },
+   {
+    "name": "Badge Base",
+    "desc": "Finish Basic"
+   },
+   {
+    "name": "Badge Débutant",
+    "desc": "Finish Beginner"
+   },
+   {
+    "name": "Badge Moyen",
+    "desc": "Finish Medium"
+   },
+   {
+    "name": "Badge Intermédiaire",
+    "desc": "Finish Intermediate"
+   },
+   {
+    "name": "Badge Avancé",
+    "desc": "Finish Advanced"
+   },
+   {
+    "name": "Légende Java",
+    "desc": "Finish Expert / Boss (all 66)"
+   },
+   {
+    "name": "Riche en pièces",
+    "desc": "Hold 500 coins"
+   },
+   {
+    "name": "Objectif atteint",
+    "desc": "Hit daily goal"
+   }
+  ]
+ }
+}
