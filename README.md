@@ -2,50 +2,69 @@
 
 <img src="icon.png" width="120" alt="JavaQuest logo">
 
-# ☕ JavaQuest — Learn Java by Playing
+# JavaQuest — Learn Java by Playing
 
 **66 bite-size Java levels. Tap, fill, build — no typing, no signup, works offline.**
 
-[![Play online](https://img.shields.io/badge/▶_Play_online-JavaQuest-f97316?style=for-the-badge)](https://durveshgurav.github.io/JavaQuest/)
-[![Download](https://img.shields.io/badge/⬇_Download-Release_v1.0.0-22c55e?style=for-the-badge)](https://github.com/DurveshGurav/JavaQuest/releases/tag/v1.0.0)
+[![Play online](https://img.shields.io/badge/%E2%96%B6_Play_online-JavaQuest-f97316?style=for-the-badge)](https://durveshgurav.github.io/JavaQuest/)
+[![Download](https://img.shields.io/badge/%E2%AC%87_Download-Release_v1.0.0-22c55e?style=for-the-badge)](https://github.com/DurveshGurav/JavaQuest/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
+[Play now](https://durveshgurav.github.io/JavaQuest/) · [Download](https://github.com/DurveshGurav/JavaQuest/releases/tag/v1.0.0) · [Install guide](INSTALL.md)
 
 </div>
 
-## ⬇️ Download
+---
 
-| Platform | Download |
+## Download
+
+| Platform | Get it |
 |---|---|
-| 🌐 Web / PWA (any device) | [Play online](https://durveshgurav.github.io/JavaQuest/) — or browser menu → **Add to Home Screen** |
-| 🤖 Android | `JavaQuest-1.0.0.apk` in [Releases](https://github.com/DurveshGurav/JavaQuest/releases/tag/v1.0.0) |
-| 🪟 Windows x64 / ARM64 | `JavaQuest-1.0.0-win-x64.zip` / `-win-arm64.zip` → unzip → run `JavaQuest.exe` |
-| 🍎 macOS Intel / Apple Silicon | `JavaQuest-1.0.0-mac-x64.zip` / `-mac-arm64.zip` → unzip → right-click `JavaQuest.app` → Open |
-| 🐧 Linux x64 / ARM64 | `JavaQuest-1.0.0-linux-x64.AppImage` / `-linux-arm64.AppImage` → `chmod +x` → run (tar.gz also available) |
+| **Web / PWA** — phone, tablet, PC | [**Play online**](https://durveshgurav.github.io/JavaQuest/) — or browser menu → **Add to Home Screen** to install |
+| **Android** | [`JavaQuest-1.0.0.apk`](https://github.com/DurveshGurav/JavaQuest/releases/download/v1.0.0/JavaQuest-1.0.0.apk) |
+| **Web (offline zip)** | [`JavaQuest-1.0.0-web.zip`](https://github.com/DurveshGurav/JavaQuest/releases/download/v1.0.0/JavaQuest-1.0.0-web.zip) — unzip, open `index.html` |
+| **Windows / macOS / Linux** (x64 + ARM64) | Coming soon to [Releases](https://github.com/DurveshGurav/JavaQuest/releases/tag/v1.0.0) |
 
-> ⚠️ Desktop/Android builds are **unsigned** (no paid developer certificates yet), so Windows SmartScreen / macOS Gatekeeper / Android may warn on first install. See [INSTALL.md](INSTALL.md). Verify downloads with `SHA256SUMS.txt` in the release.
+> The Android build is self-signed (not on the Play Store yet), so Android may warn on first install. Verify downloads with `SHA256SUMS.txt` in the release. See [INSTALL.md](INSTALL.md).
 
-## 🎮 What is JavaQuest?
+## What is JavaQuest?
 
-A free, offline Java learning game for beginners — Mimo/Duolingo-style, one tiny concept per screen:
+A free, offline Java learning game for beginners — one tiny concept per screen, Mimo/Duolingo-style:
 
-- 🌱 **6 sections × 11 levels = 66 lessons** — Basic → Beginner → Medium → Intermediate → Advanced → Expert/Boss
-- 👆 **Tap-first learning** — Learn → Tap answer → Fill the blank → Tap pieces in order → Quick check. No typing needed
-- 🪙 **Game economy** — earn coins/XP on every pass, spend coins on hints (20 🪙) and hearts, daily chest, quests, streak + streak freeze
-- 🏆 **Journey showcase** — stars, dates, section trophies, downloadable certificates and a share card
-- 🇬🇧 **English only** — simple, clear English everywhere
-- 🛠️ **Compile & Run** — code compiles first (`javac`-style): compile errors show the line, highlight the wrong token (toggle on/off in lesson + Settings) and suggest the fix; only clean code runs and shows output. Code is editable in every lesson step
-- 🎨 **Themes** — Light / Dark / OLED, accent colours, code font size, sound/haptics/reduced-motion settings
-- 💾 **Progress auto-saves** on your device (`localStorage`), export/import backup JSON — no account, no ads, nothing uploads
+- **6 sections × 11 levels = 66 lessons** — Basic → Beginner → Medium → Intermediate → Advanced → Expert/Boss
+- **Tap-first learning** — Learn → Tap answer → Fill the blank → Tap pieces in order → Quick check. No typing needed
+- **Compile & Run, like real Java** — code compiles first (`javac`-style): a compile error shows the line, highlights the wrong token and suggests the fix; only clean code runs and shows output. Error highlighting can be toggled on/off in the lesson and in Settings, and code is editable in every step
+- **Game economy** — earn coins/XP on every pass, spend coins on hints and hearts, daily chest, quests, streak + streak freeze
+- **Journey showcase** — stars, dates, section trophies, downloadable certificates and a share card
+- **English only** — simple, clear English everywhere, nothing to configure
+- **Phone and PC layouts** — mobile view on phones, wide sidebar dashboard on desktop
+- **Themes & settings** — Light / Dark / OLED, accent colours, code font size, sound/haptics/reduced-motion
+- **Progress auto-saves** on your device, with export/import backup — no account, no ads, nothing uploads
 
-## 📸 Screenshots
+## How a lesson works
+
+```text
+Learn the idea  →  Tap the answer  →  Fill the blank  →  Order the pieces  →  Quick check
+                                        ↓
+                          Compile & Run: javac first, errors highlighted
+                          with a fix suggestion — clean code runs and
+                          shows its output
+```
+
+## Screenshots
 
 | Desktop home | Desktop lesson |
 |---|---|
 | ![Desktop home](screenshots/desktop-home.png) | ![Desktop lesson](screenshots/desktop-lesson.png) |
-| **Mobile home** | **Arabic (RTL)** |
-| ![Mobile home](screenshots/mobile-home.png) | ![Arabic RTL](screenshots/mobile-arabic-rtl.png) |
+| **Desktop rewards** | **Desktop profile** |
+| ![Desktop rewards](screenshots/desktop-rewards.png) | ![Desktop profile](screenshots/desktop-profile.png) |
 
-## ▶️ Run it yourself
+<p align="center">
+  <img src="screenshots/mobile-home.png" width="300" alt="JavaQuest mobile home">
+  <br><em>Mobile home</em>
+</p>
+
+## Run it yourself
 
 **Just play:** open `index.html` in any browser — single file, fully offline.
 
@@ -59,12 +78,12 @@ python3 build.py   # regenerates ../index.html + ../docs/index.html, runs all da
 - `src/lessons.py` — all 66 lessons · `src/template.html` — app UI/logic · `src/i18n/en.json` — English UI strings
 - `assets/` — artwork (embedded as base64 at build time) · `docs/` — GitHub Pages mirror
 
-## 🧭 Honest limits
+## Honest limits
 
-- The in-game “Compile & Run” compile-checks the lesson Java subset and simulates output — it is not a real JVM — lessons teach concepts by tapping, then you practise real code in VS Code/JDK.
-- English only by design — no language picker, nothing to configure.
-- Progress is stored **per device/browser** — use Export/Import in Settings to move it.
+- The in-game Compile & Run compile-checks the Java subset taught in the lessons and simulates output — it is not a real JVM. Lessons teach concepts by tapping; practise real code in VS Code with a JDK.
+- English only by design — no language picker.
+- Progress is stored per device/browser — use Export/Import in Settings to move it.
 
-## 📄 License
+## License
 
 [MIT](LICENSE) — free to use, fork and learn from. Built by [DurveshGurav](https://github.com/DurveshGurav).
