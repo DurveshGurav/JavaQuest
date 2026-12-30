@@ -105,14 +105,14 @@ for les in lessons:
 dist=collections.Counter(r[7] for r in L)
 print("source answer-index distribution (shuffled at runtime):",dict(dist))
 
-# --- i18n bundle: drop <lang>.json into i18n/ to add a language ---
+# --- English UI strings (English-only app) ---
 # Schema per locale: _native, ui{}, ranks[7], quests{}, badges{unlocked,items[{name,desc}]},
 # toasts{}, sections[{name,desc}], lessons{"<index>":{title,topic,steps[{say,h,p,why}]}}.
 # Java code/keywords stay English; any missing key falls back to English (never a raw key).
 i18n={}
 for f in sorted((here/"i18n").glob("*.json")):
     i18n[f.stem]=json.loads(f.read_text())
-assert "en" in i18n and len(i18n)>=20, len(i18n)
+assert set(i18n)=={"en"}, list(i18n)
 en_keys=set(i18n["en"]["ui"])
 for code,loc in i18n.items():
     missing=en_keys-set(loc.get("ui",{}))
@@ -151,7 +151,7 @@ out=root/"index.html"; out.write_text(html)
 pwa=root; pwa.mkdir(exist_ok=True)
 (pwa/"index.html").write_text(html)
 (pwa/"manifest.json").write_text(json.dumps({"name":"JavaQuest — Learn Java by Playing","short_name":"JavaQuest","start_url":"./index.html","display":"standalone","background_color":"#fff8ec","theme_color":"#f97316","scope":"./","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},indent=1))
-(pwa/"sw.js").write_text("const C='javaquest-v1.0.2';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./manifest.json','./icon-192.png','./icon-512.png'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate'||e.request.url.endsWith('index.html')){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')))}else{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}});\n")
+(pwa/"sw.js").write_text("const C='javaquest-v1.0.3';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./manifest.json','./icon-192.png','./icon-512.png'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate'||e.request.url.endsWith('index.html')){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')))}else{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}});\n")
 (root/"docs/sw.js").write_text((pwa/"sw.js").read_text()); (root/"docs/manifest.json").write_text((pwa/"manifest.json").read_text())
 (pwa/"PWA-INSTALL.md").write_text("# JavaQuest PWA\nHost this folder (GitHub Pages/Netlify/Vercel), open it on Android/iOS, then browser menu → **Add to Home Screen / Install app**. The service worker caches the app for offline play; progress stays in localStorage. The single-file `javaquest-economy-tester.html` also works offline by itself, but browsers only allow install prompts for hosted PWAs with manifest + service worker.\n")
-print(out,len(html),"lessons",len(lessons),"languages",len(i18n),"warnings",len(warnings))
+print(out,len(html),"lessons",len(lessons),"english-only",True,"warnings",len(warnings))

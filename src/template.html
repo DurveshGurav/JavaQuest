@@ -265,11 +265,11 @@ body.oled .goal,body.oled .card,body.oled .bigcard,body.oled .quest,body.oled .b
 @media(min-width:1440px){.path{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style></head><body><main id="app">
 <section id="home" class="screen on padBottom">
- <div class="top"><div class="logo">☕ Java<span>Quest</span></div><button class="globeBtn" aria-label="Language" onclick="openLang()">🌐</button><button class="pill">🔥 <span class="streak">1</span></button><button class="pill">⭐ <span class="xp">0</span></button><button class="pill">🪙 <span class="coins">0</span></button></div>
- <div class="hero"><div class="hero-in"><small><b>66 LEVELS · 6 WORLDS</b></small><h1>Learn Java.<br>One tiny win at a time.</h1><p id="heroSub">Basic → Expert. Just tap, play, grow.</p><button class="cta" onclick="startLesson(current)">▶ <span data-i18n="continue">Continue</span></button></div><img src="__HERO__" alt="JavaQuest hero"></div>
+ <div class="top"><div class="logo">☕ Java<span>Quest</span></div><button class="pill">🔥 <span class="streak">1</span></button><button class="pill">⭐ <span class="xp">0</span></button><button class="pill">🪙 <span class="coins">0</span></button></div>
+ <div class="hero"><div class="hero-in"><small><b>66 LEVELS · 6 WORLDS</b></small><h1>Learn Java.<br>One tiny win at a time.</h1><p id="heroSub">Basic → Expert. Just tap, play, grow.</p><button class="cta" onclick="startLesson(current)">▶ <span>Continue</span></button></div><img src="__HERO__" alt="JavaQuest hero"></div>
  <div class="goal"><div class="row"><b>🎯 Today's goal</b><span><b id="goalN">0</b>/3 lessons</span></div><div class="bar"><i id="goalBar" style="width:0%"></i></div>
  <div class="row" style="margin-top:12px"><b>🏆 Overall</b><span id="overallN">0/66</span></div><div class="bar"><i id="overallBar" style="width:0%"></i></div></div>
- <div style="margin:0 16px 12px" class="actionGrid"><button class="cta green" id="reviewBtn" onclick="startReview()">🔁 Review mistakes</button><button class="cta" onclick="openLang()">🌐 <span id="langName">English</span></button></div><div class="chipsRow" id="secChips"></div>
+ <div style="margin:0 16px 12px" class="actionGrid"><button class="cta green" id="reviewBtn" onclick="startReview()">🔁 Review mistakes</button><button class="cta" onclick="showPath()">🗺️ View path</button></div><div class="chipsRow" id="secChips"></div>
  <div id="pathWrap"></div>
 </section>
 <section id="lesson" class="screen">
@@ -311,9 +311,8 @@ body.oled .goal,body.oled .card,body.oled .bigcard,body.oled .quest,body.oled .b
  <div class="stats"><div class="stat"><b id="xpGain">+40</b><span>XP</span></div><div class="stat"><b id="coinGain">+30</b><span>COINS</span></div><div class="stat"><b>🔥 <span class="streak">1</span></b><span>STREAK</span></div></div>
  <p class="savedNote">✓ Saved · Wallet balance 🪙 <span class="coins">0</span></p>
  <button class="cta" style="width:100%" onclick="nextLesson()">Next lesson →</button><p><button class="pill" onclick="show('home')">Back to path</button></p></div></section>
-<nav class="nav" id="nav"><button class="on" data-s="home" onclick="show('home')"><i>🏠</i><span data-i18n="home">Home</span></button><button data-s="path" onclick="showPath()"><i>🗺️</i><span data-i18n="path">Path</span></button><button data-s="rewards" onclick="show('rewards')"><i>🎁</i><span data-i18n="rewards">Rewards</span></button><button data-s="profile" onclick="show('profile')"><i>😊</i><span data-i18n="you">You</span></button></nav>
+<nav class="nav" id="nav"><button class="on" data-s="home" onclick="show('home')"><i>🏠</i><span>Home</span></button><button data-s="path" onclick="showPath()"><i>🗺️</i><span>Path</span></button><button data-s="rewards" onclick="show('rewards')"><i>🎁</i><span>Rewards</span></button><button data-s="profile" onclick="show('profile')"><i>😊</i><span>You</span></button></nav>
 <div class="modalWrap" id="heartsModal" role="dialog" aria-modal="true" aria-label="Out of hearts"><div class="modal"><h3>💔 Out of hearts</h3><p class="sub" id="heartsModalText"></p><button class="cta" onclick="closeModal('heartsModal');show('rewards')">🛍️ Hearts Shop</button><button class="cta green" onclick="closeModal('heartsModal');startReview()">🔁 Practice Mode (free)</button><button class="cta" onclick="closeModal('heartsModal')">⏳ Wait for +1 heart</button></div></div>
-<div class="modalWrap" id="langModal" role="dialog" aria-modal="true" aria-label="Language"><div class="modal"><h3>🌐 Language</h3><input type="search" id="langSearch" placeholder="Search language" aria-label="Search language" style="width:100%;border:3px solid #eadfc8;border-radius:14px;padding:12px;font-weight:800" oninput="renderLangList(this.value)"><div id="langList"></div><button class="cta" onclick="closeModal('langModal')">Close</button></div></div>
 <div class="sheet" id="sheet"><h3 id="sheetTitle"></h3><p id="sheetText"></p><button class="pill" id="sheetRun" style="display:none;margin-bottom:12px" onclick="runCode(this)">▶ Compile &amp; Run</button><div class="term" id="sheetTerm" style="display:none" aria-live="polite"></div><button class="cta green" id="sheetBtn" onclick="sheetAction()">Continue</button></div><div class="toast" id="toast"></div>
 </main>
 <script>
@@ -322,8 +321,8 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>(
 const SAVE_KEY="javaquestMimoPlusV2",LEGACY_KEY="javaquestMimoPlus",HINT_COST=20;
 const getToday=()=>new Date().toDateString();
 const I18N=DATA.i18n||{en:{_native:"English",ui:{},lessons:{}}}, RTL=new Set(["ar","ur","fa","he"]);
-function detectLang(){const n=(navigator.language||"en");if(I18N[n])return n;const base=n.split("-")[0];const hit=Object.keys(I18N).find(k=>k.split("-")[0]===base);return hit||"en"}
-function lang(){return (S&&S.settings&&S.settings.language)||"en"}
+function detectLang(){return "en"}
+function lang(){return "en"}
 function t(k){const L=I18N[lang()]||{};return (L.ui&&L.ui[k])||(I18N.en.ui&&I18N.en.ui[k])||k}
 function loc(){return I18N[lang()]||{}}
 function tx(sec,k,fb,vars){let s=(loc()[sec]&&loc()[sec][k])||(I18N.en[sec]&&I18N.en[sec][k])||fb||k;
@@ -338,7 +337,7 @@ function fmtNum(n){try{return new Intl.NumberFormat(lang()).format(n)}catch(e){r
 let attemptSeed=0;
 function shuffle(arr,seedStr){const a=arr.slice();let seed=2166136261;const str=String(seedStr||"")+"|"+attemptSeed;for(let i=0;i<str.length;i++){seed^=str.charCodeAt(i);seed=Math.imul(seed,16777619)}const rnd=()=>{seed=Math.imul(seed^seed>>>15,2246822519);seed^=seed>>>13;return((seed>>>0)/4294967296)};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
-function freshState(){return{version:3,done:0,xp:0,coins:120,totalCoinsEarned:120,totalCoinsSpent:0,hintsUsed:0,streak:1,lastPlayDay:"",goal:0,goalDay:"",claimedDay:"",hearts:5,heartsUpdatedAt:Date.now(),sound:true,week:[1,0,0,0,0,0,0],history:{},ledger:[{type:"earn",amount:120,label:"Starter bonus (+120)",at:new Date().toISOString(),balance:120}],trophies:{},createdAt:new Date().toISOString(),lastSavedAt:"",streakFreeze:0,questClaims:{},owned:{},settings:{name:"",language:"",dailyGoal:3,theme:"light",accent:"#f97316",codeSize:"medium",avatar:"🦉",haptics:true,reducedMotion:false,errorHighlight:true}}}
+function freshState(){return{version:3,done:0,xp:0,coins:120,totalCoinsEarned:120,totalCoinsSpent:0,hintsUsed:0,streak:1,lastPlayDay:"",goal:0,goalDay:"",claimedDay:"",hearts:5,heartsUpdatedAt:Date.now(),sound:true,week:[1,0,0,0,0,0,0],history:{},ledger:[{type:"earn",amount:120,label:"Starter bonus (+120)",at:new Date().toISOString(),balance:120}],trophies:{},createdAt:new Date().toISOString(),lastSavedAt:"",streakFreeze:0,questClaims:{},owned:{},settings:{name:"",dailyGoal:3,theme:"light",accent:"#f97316",codeSize:"medium",avatar:"🦉",haptics:true,reducedMotion:false,errorHighlight:true}}}
 function normalize(raw){
  const s=Object.assign(freshState(),raw&&typeof raw==="object"?raw:{});
  s.done=Math.max(0,Math.min(66,+s.done||0));s.xp=Math.max(0,+s.xp||0);s.coins=Math.max(0,+s.coins||0);
@@ -348,7 +347,7 @@ function normalize(raw){
  if(!s.history||typeof s.history!=="object")s.history={};if(!Array.isArray(s.ledger))s.ledger=[];if(!s.trophies||typeof s.trophies!=="object")s.trophies={};
  for(let i=0;i<s.done;i++)if(!s.history[i])s.history[i]={stars:2,firstCompletedAt:"",lastCompletedAt:"",attempts:1,wrong:0,hints:0,coinsEarned:0,migrated:true};
  SECTIONS.forEach((sec,i)=>{if(s.done>=(i+1)*PER&&!s.trophies[i])s.trophies[i]={earnedAt:(s.history[(i+1)*PER-1]||{}).firstCompletedAt||""}});
- s.settings=Object.assign(freshState().settings,s.settings||{});if(!s.settings.language)s.settings.language=detectLang();
+ s.settings=Object.assign(freshState().settings,s.settings||{});delete s.settings.language;
  s.streakFreeze=Math.max(0,+s.streakFreeze||0);if(!s.questClaims||typeof s.questClaims!=="object")s.questClaims={};
  if(!s.owned||typeof s.owned!=="object")s.owned={};if(!s.heartsUpdatedAt)s.heartsUpdatedAt=Date.now();
  if(!s.ledger.some(x=>String(x.label||"").includes("Starter bonus"))){s.totalCoinsEarned+=120;s.ledger.push({type:"earn",amount:120,label:"Starter bonus (+120)",at:s.createdAt||new Date().toISOString(),balance:120})}
@@ -395,12 +394,11 @@ function rank(){const d=S.done,i=d>=66?6:d>=55?5:d>=44?4:d>=33?3:d>=22?2:d>=11?1
  return (loc().ranks&&loc().ranks[i])||(I18N.en.ranks&&I18N.en.ranks[i])||"Java Seedling 🌱"}
 function secDone(s){return Math.max(0,Math.min(PER,S.done-s*PER))}
 function regenHearts(){if(S.hearts>=5){S.heartsUpdatedAt=Date.now();return}const add=Math.floor((Date.now()-(S.heartsUpdatedAt||Date.now()))/1800000);if(add>0){S.hearts=Math.min(5,S.hearts+add);S.heartsUpdatedAt=S.hearts>=5?Date.now():(S.heartsUpdatedAt+add*1800000);save()}}
-function applySettings(){const st=S.settings;document.documentElement.lang=lang();document.documentElement.dir=RTL.has(lang())?"rtl":"ltr";
+function applySettings(){const st=S.settings;document.documentElement.lang="en";document.documentElement.dir="ltr";
  document.body.classList.toggle("dark",st.theme==="dark");document.body.classList.toggle("oled",st.theme==="oled");
  const rm=st.reducedMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches;document.body.classList.toggle("reducedMotion",!!rm);
  document.documentElement.style.setProperty("--codeSize",st.codeSize==="small"?"13px":st.codeSize==="large"?"19px":"16px");
- document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
- const ln=$("langName");if(ln)ln.textContent=(I18N[lang()]||{})._native||lang();}
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));}
 function sync(){regenHearts();if(S.goalDay!==getToday()){S.goal=0;S.goalDay=getToday()}applySettings();
  document.querySelectorAll(".streak").forEach(e=>e.textContent=S.streak);
  document.querySelectorAll(".xp").forEach(e=>e.textContent=fmtNum(S.xp));
@@ -753,11 +751,6 @@ function resetAll(){if(confirm("Reset all JavaQuest progress, coins and journey?
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
 function confetti(n){const c=document.createElement("div");c.className="confetti";const cols=["#facc15","#22c55e","#38bdf8","#f472b6","#a78bfa"];for(let i=0;i<n;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.35)+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
 function closeModal(id){$(id).classList.remove("show")}
-function openLang(){$("langModal").classList.add("show");renderLangList("")}
-function renderLangList(filter){const f=(filter||"").toLowerCase();
- $("langList").innerHTML=Object.entries(I18N).filter(([c,l])=>!f||c.toLowerCase().includes(f)||(l._native||"").toLowerCase().includes(f))
- .map(([c,l])=>`<button class="langBtn" onclick="setLang('${c}')"><span>${esc(l._native||c)}</span><span>${c}${lang()===c?" ✓":""}</span></button>`).join("")||"<p class=sub>No language found</p>"}
-function setLang(c){S.settings.language=c;save();closeModal("langModal");sync();toast("🌐 "+((I18N[c]||{})._native||c))}
 function setSetting(k,v){S.settings[k]=v;save();sync();if(k==="errorHighlight")paintCode()}
 function renderSettings(){const el=$("settings");if(!el)return;const st=S.settings;
  const seg=(key,opts)=>`<div class="seg">${opts.map(o=>`<button class="${String(st[key])===String(o[0])?"on":""}" onclick="setSetting('${key}',${typeof o[0]==="number"?o[0]:`'${o[0]}'`})">${o[1]}</button>`).join("")}</div>`;
@@ -765,7 +758,6 @@ function renderSettings(){const el=$("settings");if(!el)return;const st=S.settin
  el.innerHTML=`
  <div class="setRow"><span>👤 ${t("name")}</span><input type="text" maxlength="30" value="${esc(st.name||"")}" placeholder="Java Hero" onchange="setSetting('name',this.value.trim())"></div>
  <div class="setRow"><span>🦉 Avatar frame</span><div class="seg">${["🦉","🐉","🦊","🤖","👑"].map(a=>`<button class="${st.avatar===a?"on":""}" aria-label="Avatar ${a}" onclick="setSetting('avatar','${a}')">${a}</button>`).join("")}</div></div>
- <div class="setRow"><span>🌐 ${t("language")}</span><button class="pill" onclick="openLang()">${esc((I18N[lang()]||{})._native||lang())} ›</button></div>
  <div class="setRow"><span>🎯 ${t("dailyGoal")}</span>${seg("dailyGoal",[[1,"1"],[3,"3"],[5,"5"]])}</div>
  <div class="setRow"><span>🎨 ${t("theme")}</span>${seg("theme",[["light","Light"],["dark","Dark"],["oled","OLED"]])}</div>
  <div class="setRow"><span>🌈 Accent</span><div class="seg">${["#f97316","#22c55e","#38bdf8","#ec4899","#a78bfa"].map(c=>`<button class="swatch" style="background:${c}" aria-label="Accent ${c}" onclick="setSetting('accent','${c}');toast('Accent saved 🎨')"></button>`).join("")}</div></div>
@@ -827,7 +819,7 @@ function setupProfileTabs(){
  kids.forEach(el=>el.style.display=el.dataset.ptab==="overview"?"":"none");
 }
 setupProfileTabs();
-if(q.get("demo")&&q.get("lang")&&I18N[q.get("lang")])S.settings.language=q.get("lang");
+
 save();sync();
 if(q.get("screen")==="lesson"){startLesson(Math.min(q.get("lesson")===null?current:+q.get("lesson"),S.done));step=+q.get("step")||0;renderStep()}
 else if(q.get("screen"))show(q.get("screen"));
