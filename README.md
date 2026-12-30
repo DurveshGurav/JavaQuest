@@ -33,6 +33,7 @@ A free, offline Java learning game for beginners — Mimo/Duolingo-style, one ti
 - 🪙 **Game economy** — earn coins/XP on every pass, spend coins on hints (20 🪙) and hearts, daily chest, quests, streak + streak freeze
 - 🏆 **Journey showcase** — stars, dates, section trophies, downloadable certificates and a share card
 - 🌍 **21 languages** with RTL support (Arabic/Urdu), Hinglish included — Java code always stays in English
+- 🛠️ **Compile & Run** — code compiles first (`javac`-style): compile errors show the line, highlight the wrong token (toggle on/off in lesson + Settings) and suggest the fix; only clean code runs and shows output. Code is editable in every lesson step
 - 🎨 **Themes** — Light / Dark / OLED, accent colours, code font size, sound/haptics/reduced-motion settings
 - 💾 **Progress auto-saves** on your device (`localStorage`), export/import backup JSON — no account, no ads, nothing uploads
 
@@ -60,7 +61,7 @@ python3 build.py   # regenerates ../index.html + ../docs/index.html, runs all da
 
 ## 🧭 Honest limits
 
-- The in-game “Run & Trace” is a **simulated** output preview, not a real JVM — lessons teach concepts by tapping, then you practise real code in VS Code/JDK.
+- The in-game “Compile & Run” compile-checks the lesson Java subset and simulates output — it is not a real JVM — lessons teach concepts by tapping, then you practise real code in VS Code/JDK.
 - UI is translated in 21 languages; some lesson explanations still fall back to English until filled in per-locale (slots are ready in `src/i18n/`).
 - Progress is stored **per device/browser** — use Export/Import in Settings to move it.
 

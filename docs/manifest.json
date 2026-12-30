@@ -2,10 +2,10 @@
  "name": "JavaQuest \u2014 Learn Java by Playing",
  "short_name": "JavaQuest",
  "start_url": "./index.html",
- "scope": "./",
  "display": "standalone",
  "background_color": "#fff8ec",
  "theme_color": "#f97316",
+ "scope": "./",
  "icons": [
   {
    "src": "icon-192.png",

@@ -243,6 +243,14 @@ body.oled .goal,body.oled .card,body.oled .bigcard,body.oled .quest,body.oled .b
  #profile .masteryCard{grid-column:1/-1}
 }
 
+/* compile-first run flow */
+.codeWrap{grid-column:1;min-width:0}.codeLine{display:block;min-height:1.6em;border-radius:6px;padding:0 6px;margin:0 -6px}
+.codeLine.errLine{background:#7f1d1dcc;box-shadow:inset 3px 0 0 #f87171}.errTok{background:#dc2626;color:#fff;border-radius:4px;padding:0 2px;text-decoration:underline wavy #fecaca 2px;text-underline-offset:3px}
+.runRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.runRow .pill{cursor:pointer}
+.term.err{background:#450a0a;color:#fecaca}.term .fix{color:#fde68a}
+.codeEdit{width:100%;min-height:110px;background:linear-gradient(#16204d,#0e1738);color:#e0f2fe;border:2px solid #38bdf8;border-radius:16px;padding:16px;font:700 16px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;resize:vertical;margin:18px 0}
+.sheet .term{max-height:34dvh;overflow:auto;text-align:left}
+@media(min-width:1024px){.lesson .codeWrap{grid-column:1}.lesson .codeWrap .code{margin-top:0}}
 /* desktop v7 hard wide layout */
 @media(min-width:1024px){
  html,body{width:100%;overflow-x:hidden}
@@ -306,7 +314,7 @@ body.oled .goal,body.oled .card,body.oled .bigcard,body.oled .quest,body.oled .b
 <nav class="nav" id="nav"><button class="on" data-s="home" onclick="show('home')"><i>🏠</i><span data-i18n="home">Home</span></button><button data-s="path" onclick="showPath()"><i>🗺️</i><span data-i18n="path">Path</span></button><button data-s="rewards" onclick="show('rewards')"><i>🎁</i><span data-i18n="rewards">Rewards</span></button><button data-s="profile" onclick="show('profile')"><i>😊</i><span data-i18n="you">You</span></button></nav>
 <div class="modalWrap" id="heartsModal" role="dialog" aria-modal="true" aria-label="Out of hearts"><div class="modal"><h3>💔 Out of hearts</h3><p class="sub" id="heartsModalText"></p><button class="cta" onclick="closeModal('heartsModal');show('rewards')">🛍️ Hearts Shop</button><button class="cta green" onclick="closeModal('heartsModal');startReview()">🔁 Practice Mode (free)</button><button class="cta" onclick="closeModal('heartsModal')">⏳ Wait for +1 heart</button></div></div>
 <div class="modalWrap" id="langModal" role="dialog" aria-modal="true" aria-label="Language"><div class="modal"><h3>🌐 Language</h3><input type="search" id="langSearch" placeholder="Search language" aria-label="Search language" style="width:100%;border:3px solid #eadfc8;border-radius:14px;padding:12px;font-weight:800" oninput="renderLangList(this.value)"><div id="langList"></div><button class="cta" onclick="closeModal('langModal')">Close</button></div></div>
-<div class="sheet" id="sheet"><h3 id="sheetTitle"></h3><p id="sheetText"></p><button class="pill" id="sheetRun" style="display:none;margin-bottom:12px" onclick="runCode(this)">▶ Run &amp; Trace</button><button class="cta green" id="sheetBtn" onclick="sheetAction()">Continue</button></div><div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><h3 id="sheetTitle"></h3><p id="sheetText"></p><button class="pill" id="sheetRun" style="display:none;margin-bottom:12px" onclick="runCode(this)">▶ Compile &amp; Run</button><div class="term" id="sheetTerm" style="display:none" aria-live="polite"></div><button class="cta green" id="sheetBtn" onclick="sheetAction()">Continue</button></div><div class="toast" id="toast"></div>
 </main>
 <script>
 const DATA=__DATA__, SECTIONS=DATA.sections, LESSONS=DATA.lessons, PER=11;
@@ -330,7 +338,7 @@ function fmtNum(n){try{return new Intl.NumberFormat(lang()).format(n)}catch(e){r
 let attemptSeed=0;
 function shuffle(arr,seedStr){const a=arr.slice();let seed=2166136261;const str=String(seedStr||"")+"|"+attemptSeed;for(let i=0;i<str.length;i++){seed^=str.charCodeAt(i);seed=Math.imul(seed,16777619)}const rnd=()=>{seed=Math.imul(seed^seed>>>15,2246822519);seed^=seed>>>13;return((seed>>>0)/4294967296)};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
-function freshState(){return{version:3,done:0,xp:0,coins:120,totalCoinsEarned:120,totalCoinsSpent:0,hintsUsed:0,streak:1,lastPlayDay:"",goal:0,goalDay:"",claimedDay:"",hearts:5,heartsUpdatedAt:Date.now(),sound:true,week:[1,0,0,0,0,0,0],history:{},ledger:[{type:"earn",amount:120,label:"Starter bonus (+120)",at:new Date().toISOString(),balance:120}],trophies:{},createdAt:new Date().toISOString(),lastSavedAt:"",streakFreeze:0,questClaims:{},owned:{},settings:{name:"",language:"",dailyGoal:3,theme:"light",accent:"#f97316",codeSize:"medium",avatar:"🦉",haptics:true,reducedMotion:false}}}
+function freshState(){return{version:3,done:0,xp:0,coins:120,totalCoinsEarned:120,totalCoinsSpent:0,hintsUsed:0,streak:1,lastPlayDay:"",goal:0,goalDay:"",claimedDay:"",hearts:5,heartsUpdatedAt:Date.now(),sound:true,week:[1,0,0,0,0,0,0],history:{},ledger:[{type:"earn",amount:120,label:"Starter bonus (+120)",at:new Date().toISOString(),balance:120}],trophies:{},createdAt:new Date().toISOString(),lastSavedAt:"",streakFreeze:0,questClaims:{},owned:{},settings:{name:"",language:"",dailyGoal:3,theme:"light",accent:"#f97316",codeSize:"medium",avatar:"🦉",haptics:true,reducedMotion:false,errorHighlight:true}}}
 function normalize(raw){
  const s=Object.assign(freshState(),raw&&typeof raw==="object"?raw:{});
  s.done=Math.max(0,Math.min(66,+s.done||0));s.xp=Math.max(0,+s.xp||0);s.coins=Math.max(0,+s.coins||0);
@@ -349,7 +357,7 @@ function normalize(raw){
 let S;try{S=JSON.parse(localStorage.getItem(SAVE_KEY)||localStorage.getItem(LEGACY_KEY))}catch(e){}
 S=normalize(S);
 if(S.goalDay!==getToday()){S.goal=0;S.goalDay=getToday()}
-let current=Math.min(S.done,LESSONS.length-1),lesson=current,step=0,sel=null,built=[],builtIdx=[],sheetMode="next",attemptWrong=0,attemptHints=0,attemptXp=0,hintUsedStep=false,practice=false,reviewQueue=null,curOpts=[],curChips=[];
+let current=Math.min(S.done,LESSONS.length-1),lesson=current,step=0,sel=null,built=[],builtIdx=[],sheetMode="next",attemptWrong=0,attemptHints=0,attemptXp=0,hintUsedStep=false,practice=false,reviewQueue=null,curOpts=[],curChips=[],editedCode=null,editMode=false,lastCompile=null;
 const q=new URLSearchParams(location.search);
 if(q.get("demo")){
  const n=Math.max(0,Math.min(66,+q.get("demo")||14));S=normalize({done:n,xp:n*50,coins:340,streak:6,goal:2,week:[1,1,1,1,1,1,0],hearts:4,totalCoinsEarned:620,totalCoinsSpent:280,hintsUsed:4,lastPlayDay:dayKey(new Date())});
@@ -495,27 +503,170 @@ function highlight(code){let h=esc(code);
  h=h.replace(/\u0003([\s\S]*?)\u0004/g,'<span class="tok-str">$1</span>').replace(/\u0001([\s\S]*?)\u0002/g,'<span class="tok-com">$1</span>');
  return h}
 function simulate(code){const out=[],trace=[];const vars={};
- code.split("\n").forEach(line=>{const m=line.match(/^\s*(?:int|double|String|boolean|char)\s+(\w+)\s*=\s*([^;]+);/);
-  if(m){vars[m[1]]=m[2].replace(/^"|"$/g,"");trace.push(m[1]+" = "+vars[m[1]])}
-  const pm=line.match(/println\((.*)\);?\s*$/);
-  if(pm){let expr=pm[1].trim();
-   if(/^".*"$/.test(expr))out.push(expr.slice(1,-1));
-   else if(/^[\d\s+\-*\/%()]+$/.test(expr)){try{out.push(String(Function("return ("+expr+")")()))}catch(e){out.push(expr)}}
-   else if(vars[expr]!=null)out.push(vars[expr]);
-   else out.push(expr.replace(/"/g,"").replace(/\s*\+\s*/g,""))}});
+ const evalExpr=(expr)=>{
+  expr=expr.trim();
+  // string concat / arithmetic with vars substituted safely (lesson subset only)
+  let js=expr.replace(/"([^"\\]*)"/g,(m,g)=>JSON.stringify(g));
+  js=js.replace(/\b([A-Za-z_$][\w$]*)\b/g,(m,name)=>{
+    if(name==="true"||name==="false"||name==="null")return name;
+    if(vars[name]!=null){const v=vars[name];return typeof v==="string"?JSON.stringify(v):String(v)}
+    return m});
+  if(!/^[\w\s"+\-*\/%().<>=!&|?:']+$/.test(js))return null;
+  try{const v=Function('"use strict";return ('+js+')')();return v===undefined?null:v}catch(e){return null}};
+ code.split("\n").forEach(raw=>{
+  const line=raw.replace(/\/\/.*$/,"").trim();if(!line)return;
+  let m=line.match(/^(?:int|double|long|float|String|boolean|char)\s+(\w+)\s*=\s*(.+?);?$/);
+  if(m){let v=evalExpr(m[2]);if(v===null)v=m[2].replace(/^"|"$/g,"");vars[m[1]]=v;trace.push(m[1]+" = "+v);return}
+  m=line.match(/^(\w+)\s*(\+\+|--);?$/);if(m&&typeof vars[m[1]]==="number"){vars[m[1]]+=m[2]==="++"?1:-1;trace.push(m[1]+" = "+vars[m[1]]);return}
+  m=line.match(/^(\w+)\s*([+\-*\/])=\s*(.+?);?$/);if(m&&vars[m[1]]!=null){const v=evalExpr(m[3]);if(typeof vars[m[1]]==="number"&&typeof v==="number"){vars[m[1]]=m[2]==="+"?vars[m[1]]+v:m[2]==="-"?vars[m[1]]-v:m[2]==="*"?vars[m[1]]*v:vars[m[1]]/v;trace.push(m[1]+" = "+vars[m[1]])}return}
+  m=line.match(/^(\w+)\s*=\s*(.+?);?$/);if(m&&vars[m[1]]!=null){const v=evalExpr(m[2]);if(v!==null){vars[m[1]]=v;trace.push(m[1]+" = "+v)}return}
+  const pm=line.match(/System\.out\.(println|print)\((.*)\);?\s*$/);
+  if(pm){const v=pm[2].trim()===""?"":evalExpr(pm[2]);out.push(v===null?pm[2].replace(/"/g,""):String(v));return}
+  const fm=line.match(/^for\s*\(\s*int\s+(\w+)\s*=\s*(-?\d+)\s*;\s*\1\s*(<=|<)\s*(-?\d+)\s*;\s*\1\+\+\s*\)\s*(?:System\.out\.println\((.*)\);?)?$/);
+  if(fm){for(let i=+fm[2];fm[3]==="<="?i<=+fm[4]:i<+fm[4];i++){vars[fm[1]]=i;if(fm[5]!=null){const v=evalExpr(fm[5]);out.push(v===null?String(i):String(v))}}trace.push(fm[1]+" loop done");return}
+ });
  return{out,trace}}
-function runCode(btn){const st=LESSONS[lesson].steps[step];const r=simulate(st.code||"");
- const el=$("term");if(el){el.style.display="block";el.textContent="▶ java Main\n"+(r.out.length?r.out.join("\n"):"(no console output — this code sets things up)")+(r.trace.length?"\n— trace: "+r.trace.join(" · "):"")+"\n✓ BUILD SUCCESSFUL"}beep(660)}
+/* ---- Compile-first checker (Java snippet subset taught in lessons) ---- */
+function joinPieces(pieces){let out="";pieces.forEach((pc,i)=>{if(i===0){out=pc;return}
+  if(/^[;),.\]]/.test(pc)||/[(.\[]$/.test(out))out+=pc;else out+=" "+pc});return out}
+function effectiveCode(){
+ const st=LESSONS[lesson].steps[step];
+ if(editMode){const ta=$("codeEdit");if(ta)return ta.value}
+ if(editedCode!=null)return editedCode;
+ if(st.t==="order")return joinPieces(built);
+ if(st.t==="fill")return (st.code||"").replace("____",sel==null?"____":sel);
+ return st.code||""}
+function compileCheck(code,ctx){
+ const st=LESSONS[lesson].steps[step];ctx=ctx||{};
+ const lines=code.split("\n");
+ const err=(line,token,msg,fix)=>({ok:false,line:Math.max(1,line),token:token||"",msg,fix});
+ const lineOf=(idx)=>code.slice(0,idx).split("\n").length;
+ // 1) Learner-answer errors first (fill token / order sequence) — exact correction.
+ if(!ctx.edited&&st.t==="fill"&&sel!=null&&sel!==st.a){
+   const li=lines.findIndex(l=>l.includes(sel));
+   return err(li<0?1:li+1,sel,"cannot find symbol / incompatible type: '"+sel+"' does not compile here",
+     "Use '"+st.a+"' here. "+(st.why||""))}
+ if(!ctx.edited&&st.t==="order"&&built.length===st.order.length&&JSON.stringify(built)!==JSON.stringify(st.order)){
+   const i=built.findIndex((b,j)=>b!==st.order[j]);
+   return err(1,built[i],"';' expected / illegal start of expression: '"+built[i]+"' is in the wrong place",
+     "Piece "+(i+1)+" should be '"+st.order[i]+"'. Correct order: "+joinPieces(st.order))}
+ if(code.includes("____")){const li=lines.findIndex(l=>l.includes("____"));
+   return err(li<0?1:li+1,"____","illegal start of expression: blank ____ is not Java code","Pick a piece to fill the blank first.")}
+ // strip strings/comments for structural checks, keep positions
+ const stripped=code.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[^\n]*/g,m=>" ".repeat(m.length));
+ // 2) Unterminated string / char literal
+ for(let i=0;i<lines.length;i++){const l=lines[i].replace(/\/\/.*$/,"");
+   const dq=(l.match(/(?<!\\)"/g)||[]).length;
+   if(dq%2===1)return err(i+1,l.slice(l.indexOf('"')),"unclosed string literal","Add the closing double quote \" at the end of the text.");
+   const noStr=l.replace(/"(?:\\.|[^"\\])*"/g,"");const sq=(noStr.match(/'/g)||[]).length;
+   if(sq%2===1)return err(i+1,"'","unclosed character literal","char uses single quotes around ONE letter, like 'A'.")}
+ // 3) Balanced brackets
+ const pairs={")":"(","]":"[","}":"{"},stack=[];
+ for(let i=0;i<stripped.length;i++){const c=stripped[i];
+   if("([{".includes(c))stack.push([c,i]);
+   else if(")]}".includes(c)){const top=stack.pop();
+     if(!top||top[0]!==pairs[c])return err(lineOf(i),c,"'"+c+"' without matching '"+pairs[c]+"'","Remove this '"+c+"' or add its opening '"+pairs[c]+"' before it.")}}
+ if(stack.length&&ctx.edited){const [c,i]=stack[stack.length-1];
+   const close={"(" :")","[":"]","{":"}"}[c];
+   return err(lineOf(i),c,"reached end of code while parsing: missing '"+close+"'","Add '"+close+"' to close the '"+c+"' on this line.")}
+ // 4) Known wrong tokens / operators / casing
+ const rules=[
+  [/System\.out\.(printline|show|write|say|echo)\b/,"cannot find symbol: method $1 in System.out","Use println (print + new line) or print."],
+  [/\bsystem\.out\b/,"cannot find symbol: variable system","Java is case-sensitive: write System with a capital S."],
+  [/\bstring\s+\w+\s*=/,"cannot find symbol: class string","Write String with a capital S."],
+  [/\b(Public|Void|Clas|Int|Boolean)\b/,"illegal start of type: '$1'","Java keywords are lowercase: public, void, class, int, boolean."],
+  [/=>/,"illegal start of expression: '=>'","Greater-or-equal is written >= (arrow the other way)."],
+  [/=</,"illegal start of expression: '=<'","Less-or-equal is written <= ."],
+  [/===/,"illegal start of expression: '==='","Java compares with == (two equals), never ===."],
+  [/\bif\s*\([^)]*[^=!<>]=[^=][^)]*\)/,"incompatible types: assignment in if condition","Use == to compare inside if (...). Single = assigns a value."],
+  ...(ctx.edited?[[/\bfor\s+rows\b/,"illegal start of expression: 'for rows'","A for loop needs brackets: for (int r = 0; r < rows; r++)."]]:[]),
+ ];
+ for(const [re,msg,fix] of rules){const m=stripped.match(re);if(m){
+   return err(lineOf(m.index),m[0],msg.replace("$1",m[1]||m[0]),fix)}}
+ // 5) Type mismatches on declarations
+ for(let i=0;i<lines.length;i++){const l=lines[i];
+   let m=l.match(/^\s*(int|long)\s+(\w+)\s*=\s*("[^"]*"|\d+\.\d+|[A-Za-z_]\w*)\s*;/);
+   if(m&&!/^(true|false)$/.test(m[3]))return err(i+1,m[3],"incompatible types: "+m[3]+" cannot be converted to "+m[1],
+     m[1]+" holds whole numbers only, like: "+m[1]+" "+m[2]+" = 10;");
+   m=l.match(/^\s*String\s+(\w+)\s*=\s*(\d+(?:\.\d+)?|[A-Za-z_]\w*)\s*;/);
+   if(m)return err(i+1,m[2],"incompatible types: "+m[2]+" cannot be converted to String",
+     "Text needs double quotes: String "+m[1]+" = \""+m[2]+"\";");
+   m=l.match(/^\s*boolean\s+(\w+)\s*=\s*(yes|no|1|0)\s*;/);
+   if(m)return err(i+1,m[2],"incompatible types: "+m[2]+" cannot be converted to boolean","boolean is only true or false.");
+   m=l.match(/^\s*char\s+(\w+)\s*=\s*("[^"]*"|'[^']{2,}')\s*;/);
+   if(m)return err(i+1,m[2],"incompatible types: "+m[2]+" cannot be converted to char","char holds ONE letter in single quotes, like 'A'.");
+   m=l.match(/^\s*(text|decimal|number)\s+(\w+)\s*=/);
+   if(m)return err(i+1,m[1],"cannot find symbol: class "+m[1],"Use a real Java type: int, double, String, boolean or char.");
+   m=l.match(/System\.out\.println\(\s*([A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)+)\s*\)/);
+   if(m)return err(i+1,m[1],"cannot find symbol: variable "+m[1].split(/\s+/)[0],"Words must wear quotes: System.out.println(\""+m[1]+"\");");
+ }
+ // 6) Missing semicolon on statement lines (skip headers/fragments ending { } : or operators)
+ for(let i=0;ctx.edited&&i<lines.length;i++){const raw=lines[i],l=raw.replace(/\/\/.*$/,"").trim();
+   if(!l||/[;{}:]$/.test(l)||/^(if|else|for|while|do|switch|case|default|class|interface|abstract|public|private|void|try|catch)\b.*[{(]$/.test(l))continue;
+   if(/^(else|do|try)$/.test(l))continue;
+   if(/^(System\.out\.(println|print)\(.*\)|(int|double|long|float|String|boolean|char)\s+\w+\s*=.*|\w+\s*(\+\+|--|[+\-*\/]?=.*)|\w+(\.\w+)*\(.*\)|return\s+.*)$/.test(l)
+      &&!/^(for|while|if)\b/.test(l))
+     return err(i+1,l.slice(-Math.min(18,l.length)),"';' expected","Add ; at the end of this line — it ends the statement like a full stop.")}
+ return{ok:true}}
+function renderCodeHtml(code,error){
+ const showErr=error&&S.settings.errorHighlight!==false;
+ return code.split("\n").map((line,i)=>{
+   let html=highlight(line)||" ";
+   if(showErr&&error.line===i+1&&error.token){
+     const escTok=esc(error.token);
+     if(html.includes(escTok))html=html.replace(escTok,'<span class="errTok">'+escTok+"</span>");
+     else if(line.includes(error.token))html=esc(line).replace(escTok,'<span class="errTok">'+escTok+"</span>");
+   }
+   if(line.includes("____"))html=html.replace("____",'<span class="blank" id="blank">?</span>');
+   return '<span class="codeLine'+(showErr&&error.line===i+1?" errLine":"")+'" data-line="'+(i+1)+'">'+html+"</span>"}).join("")}
+function paintCode(){
+ const el=$("codeBlock");if(!el)return;
+ const code=lastCompile?lastCompile.code:effectiveCode();
+ el.innerHTML=renderCodeHtml(code,lastCompile&&!lastCompile.result.ok?lastCompile.result:null);
+ const tg=$("hlToggle");if(tg)tg.textContent="🎯 Error highlight: "+(S.settings.errorHighlight!==false?"On ✓":"Off");
+ const eb=$("editBtn");if(eb)eb.textContent=editMode?"👁 View code":"✏️ Edit code";
+ const ta=$("codeEdit");if(ta)ta.style.display=editMode?"block":"none";
+ if(el)el.style.display=editMode?"none":"block"}
+function toggleHighlight(){setSetting("errorHighlight",S.settings.errorHighlight===false);paintCode();
+ toast("Error highlight "+(S.settings.errorHighlight!==false?"ON 🎯":"OFF"))}
+function toggleEdit(){
+ if(!editMode){editedCode=effectiveCode();editMode=true;paintCode();const ta=$("codeEdit");if(ta){ta.value=editedCode;ta.focus()}}
+ else{const ta=$("codeEdit");if(ta)editedCode=ta.value;editMode=false;paintCode()}}
+function runCode(btn){
+ const wasEdited=editMode||editedCode!=null;
+ const code=effectiveCode();
+ if(editMode){editedCode=code;editMode=false}
+ const result=compileCheck(code,{edited:wasEdited});
+ lastCompile={code,result};paintCode();
+ let text;
+ if(!result.ok){
+   const srcLine=(code.split("\n")[result.line-1]||"").trim();
+   text="$ javac Main.java\n✗ COMPILE ERROR — line "+result.line+": "+result.msg+
+     "\n  "+srcLine+"\n💡 Fix: "+result.fix+
+     "\n— Not run. Fix the compile error first, then Run again.";
+   beep(220);if(S.settings.haptics&&navigator.vibrate)navigator.vibrate([40,40,40]);
+ }else{
+   const r=simulate(code);
+   text="$ javac Main.java\n✓ Compiled successfully\n▶ java Main\n"+
+     (r.out.length?r.out.join("\n"):"(no console output — this code sets things up)")+
+     (r.trace.length?"\n— trace: "+r.trace.join(" · "):"")+"\n✓ BUILD SUCCESSFUL";
+   beep(660)}
+ ["term","sheetTerm"].forEach(id=>{const el=$(id);if(el){el.style.display="block";
+   el.className="term"+(result.ok?"":" err");el.textContent=text}});
+ const cb=$("codeBlock");if(cb&&!result.ok&&S.settings.errorHighlight!==false)
+   cb.scrollIntoView({behavior:S.settings.reducedMotion?"auto":"smooth",block:"center"});
+}
 function renderStep(){
- const les=lessonText(lesson),st=les.steps[step];sel=null;built=[];builtIdx=[];hintUsedStep=false;
+ const les=lessonText(lesson),st=les.steps[step];sel=null;built=[];builtIdx=[];hintUsedStep=false;editedCode=null;editMode=false;lastCompile=null;
  const hb=$("hintBtn");hb.disabled=st.t==="learn";hb.textContent=st.t==="learn"?"💡 Hint after this":"💡 Hint · "+HINT_COST+" 🪙";
  $("prog").style.width=((step)/les.steps.length*100)+"%";$("footer").style.display="block";
  const btn=$("checkBtn");btn.textContent=st.t==="learn"?t("gotIt"):t("check");btn.disabled=st.t!=="learn";
  let body=`<div class="coach"><img src="__HERO__" alt="Coach"><div class="bubble">${esc(st.say)}</div></div>
  <div class="kicker">${SECTIONS[les.sec].icon} ${esc(sectionName(les.sec))} · Level ${lesson+1}/66 · ${esc(les.topic)}</div><h1>${esc(st.h)}</h1><div id="hintBox"></div>`;
  if(st.t==="learn")body+=`<p class="explain">${esc(st.p)}</p>`;
- if(st.code){const locked=(st.t==="mcq"||st.t==="fill");
-  body+=`<div class="code" dir="ltr">${st.t==="fill"?highlight(st.code).replace("____",'<span class="blank" id="blank">?</span>'):highlight(st.code)}</div><button class="pill" id="runBtn" aria-label="Run code preview" ${locked?'disabled aria-disabled="true" title="Answer first, then run"':''} onclick="runCode(this)">${locked?"🔒 "+t("run")+" &amp; Trace — answer first":t("run")+" &amp; Trace"}</button><div class="term" id="term" style="display:none" aria-live="polite"></div>`}
+ if(st.code||st.t==="order"){const locked=(st.t==="mcq"||st.t==="fill"||st.t==="order");
+  const shown=st.t==="order"?"// Tap pieces below to build the code":st.code;
+  body+=`<div class="codeWrap"><div class="code" id="codeBlock" dir="ltr" aria-label="Java code">${renderCodeHtml(shown,null)}</div><textarea class="codeEdit" id="codeEdit" style="display:none" aria-label="Edit Java code" spellcheck="false" dir="ltr"></textarea><div class="runRow"><button class="pill" id="runBtn" aria-label="Compile and run code" ${locked?'disabled aria-disabled="true" title="Pick your answer first, then compile"':''} onclick="runCode(this)">${locked?"🔒 Compile &amp; Run — pick first":"▶ Compile &amp; Run"}</button><button class="pill" id="editBtn" onclick="toggleEdit()">✏️ Edit code</button><button class="pill" id="hlToggle" aria-label="Toggle error highlight" onclick="toggleHighlight()">🎯 Error highlight: ${S.settings.errorHighlight!==false?"On ✓":"Off"}</button></div><div class="term" id="term" style="display:none" aria-live="polite"></div></div>`}
  if(st.t==="mcq"){curOpts=shuffle(st.opts.map((o,i)=>({o,correct:i===st.a})),lesson+"-"+step+"-mcq");
   body+=`<div class="opts">${curOpts.map((x,i)=>`<button class="opt" aria-label="Option ${i+1}" onclick="pick(${i},this)">${esc(x.o)}</button>`).join("")}</div>`}
  if(st.t==="fill"){curChips=shuffle(st.chips,lesson+"-"+step+"-fill");
@@ -547,15 +698,19 @@ function useHint(){
  $("hintBox").innerHTML=`<div class="hintBox">${esc(text)}<br><small>-${HINT_COST} 🪙 · Balance ${S.coins} 🪙 · saved ✓</small></div>`;
  const hb=$("hintBtn");hb.disabled=true;hb.textContent="💡 Hint used ✓";beep(740);toast("Hint unlocked -"+HINT_COST+" 🪙");
 }
-function pick(i,el){sel=i;document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");$("checkBtn").disabled=false}
-function fillPick(el){sel=el.dataset.v;$("blank").textContent=sel;document.querySelectorAll(".chip").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");$("checkBtn").disabled=false}
+function pick(i,el){sel=i;document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");$("checkBtn").disabled=false;editedCode=null;lastCompile=null;paintCode();unlockRun()}
+function fillPick(el){sel=el.dataset.v;editedCode=null;lastCompile=null;paintCode();document.querySelectorAll(".chip").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");$("checkBtn").disabled=false;unlockRun()}
 function renderBuilt(){const st=LESSONS[lesson].steps[step];
  $("built").innerHTML=built.length?built.map((c,j)=>`<button class="builtPiece" aria-label="Undo ${esc(c)}" onclick="orderUndo(${j})">${esc(c)} ✕</button>`).join(""):"Tap pieces below…";
- $("checkBtn").disabled=built.length!==st.order.length}
+ $("checkBtn").disabled=built.length!==st.order.length;
+ editedCode=null;lastCompile=null;
+ const cb=$("codeBlock");if(cb)cb.innerHTML=renderCodeHtml(built.length?joinPieces(built):"// Tap pieces below to build the code",null);
+ const rb=$("runBtn");if(rb){const full=built.length===st.order.length;rb.disabled=!full;
+  rb.innerHTML=full?"▶ Compile &amp; Run":"🔒 Compile &amp; Run — place all pieces"}}
 function orderPick(i){built.push(curChips[i]);builtIdx.push(i);$("chip"+i).disabled=true;renderBuilt();beep(600)}
 function orderUndo(j){const i=builtIdx[j];built.splice(j,1);builtIdx.splice(j,1);const c=$("chip"+i);if(c){c.disabled=false;c.classList.remove("hintGlow")}renderBuilt();beep(440)}
 function beep(f){if(!S.sound)return;try{const ctx=beep.c||(beep.c=new (window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.stop(ctx.currentTime+.2)}catch(e){}}
-function unlockRun(){const rb=$("runBtn");if(rb&&rb.disabled){rb.disabled=false;rb.removeAttribute("aria-disabled");rb.removeAttribute("title");rb.innerHTML=t("run")+" &amp; Trace"}}
+function unlockRun(){const rb=$("runBtn");if(rb&&rb.disabled){rb.disabled=false;rb.removeAttribute("aria-disabled");rb.removeAttribute("title");rb.innerHTML="▶ Compile &amp; Run"}}
 function check(){const st=LESSONS[lesson].steps[step];if(st.t==="learn")return advance();unlockRun();
  const ok=st.t==="mcq"?(curOpts[sel]&&curOpts[sel].correct):st.t==="fill"?sel===st.a:JSON.stringify(built)===JSON.stringify(st.order);
  if(ok){if(!practice){S.xp+=10;attemptXp+=10}save();sync();beep(880);sheet(true,t("nice"),st.why+(practice?" · "+t("practice"):"  +10 XP"),t("continue"),"next");if(!S.settings.reducedMotion)confetti(16);if(S.settings.haptics&&navigator.vibrate)navigator.vibrate(35)}
@@ -564,7 +719,7 @@ function check(){const st=LESSONS[lesson].steps[step];if(st.t==="learn")return a
   sheet(false,t("notQuite"),st.why+(!practice&&S.hearts===0?" Hearts empty — wait, shop, or Practice Mode ❤️":""),t("tryAgain"),"retry");
   if(S.settings.haptics&&navigator.vibrate)navigator.vibrate([40,40,40])}}
 function sheet(good,title,text,btn,mode){sheetMode=mode;$("sheet").className="sheet show "+(good?"good":"bad");$("sheetTitle").textContent=title;$("sheetText").textContent=text;$("sheetBtn").textContent=btn;$("footer").style.display="none";
- const st=LESSONS[lesson].steps[step],sr=$("sheetRun");if(sr){sr.style.display=st&&st.code?"inline-block":"none";sr.innerHTML=t("run")+" &amp; Trace"}}
+ const st=LESSONS[lesson].steps[step],sr=$("sheetRun");const stm=$("sheetTerm");if(stm)stm.style.display="none";if(sr){sr.style.display=st&&(st.code||st.t==="order")?"inline-block":"none";sr.innerHTML="▶ Compile &amp; Run"}}
 function sheetAction(){$("sheet").classList.remove("show");const sr=$("sheetRun");if(sr)sr.style.display="none";
  if(sheetMode==="next")advance();
  else if(!practice&&S.hearts===0&&lesson>=S.done){heartsGate(lesson)}
@@ -603,7 +758,7 @@ function renderLangList(filter){const f=(filter||"").toLowerCase();
  $("langList").innerHTML=Object.entries(I18N).filter(([c,l])=>!f||c.toLowerCase().includes(f)||(l._native||"").toLowerCase().includes(f))
  .map(([c,l])=>`<button class="langBtn" onclick="setLang('${c}')"><span>${esc(l._native||c)}</span><span>${c}${lang()===c?" ✓":""}</span></button>`).join("")||"<p class=sub>No language found</p>"}
 function setLang(c){S.settings.language=c;save();closeModal("langModal");sync();toast("🌐 "+((I18N[c]||{})._native||c))}
-function setSetting(k,v){S.settings[k]=v;save();sync()}
+function setSetting(k,v){S.settings[k]=v;save();sync();if(k==="errorHighlight")paintCode()}
 function renderSettings(){const el=$("settings");if(!el)return;const st=S.settings;
  const seg=(key,opts)=>`<div class="seg">${opts.map(o=>`<button class="${String(st[key])===String(o[0])?"on":""}" onclick="setSetting('${key}',${typeof o[0]==="number"?o[0]:`'${o[0]}'`})">${o[1]}</button>`).join("")}</div>`;
  const tog=(key,label)=>`<div class="setRow"><span>${label}</span><button class="pill" aria-label="${label}" onclick="setSetting('${key}',${!st[key]})">${st[key]?"On ✓":"Off"}</button></div>`;
@@ -616,7 +771,7 @@ function renderSettings(){const el=$("settings");if(!el)return;const st=S.settin
  <div class="setRow"><span>🌈 Accent</span><div class="seg">${["#f97316","#22c55e","#38bdf8","#ec4899","#a78bfa"].map(c=>`<button class="swatch" style="background:${c}" aria-label="Accent ${c}" onclick="setSetting('accent','${c}');toast('Accent saved 🎨')"></button>`).join("")}</div></div>
  <div class="setRow"><span>🔤 Code font</span>${seg("codeSize",[["small","Small"],["medium","Medium"],["large","Large"]])}</div>
  <div class="setRow"><span>🔊 ${t("sound")}</span><button class="pill" onclick="toggleSound()">${S.sound?"On ✓":"Off"}</button></div>
- ${tog("haptics","📳 "+t("haptics"))}${tog("reducedMotion","🐢 "+t("reducedMotion"))}
+ ${tog("haptics","📳 "+t("haptics"))}${tog("reducedMotion","🐢 "+t("reducedMotion"))}${tog("errorHighlight","🎯 Error highlight (compile)")}
  <p class="sub">🧊 Streak Freeze owned: <b>${S.streakFreeze}</b> · Avatar ${st.avatar} · Accent <span style="color:${st.accent}">●</span></p>`}
 const SHOP=[["freeze","🧊","Streak Freeze","Protects streak 1 missed day",80],["theme-neon","🌌","Neon Theme","Cosmetic dark accent pack",150],["mascot-dragon","🐉","Dragon Mascot","Unlock dragon avatar",200],["frame-gold","👑","Gold Frame","Shiny profile frame",120]];
 function renderShop(){const el=$("shop");if(!el)return;
